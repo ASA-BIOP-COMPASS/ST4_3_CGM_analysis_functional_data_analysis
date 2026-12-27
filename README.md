@@ -4,7 +4,7 @@ Author: Qi Wang, Siyu Zhang, Chenkun Wang, Vincent Tan
 ## Summary
 Continuous Glucose Monitoring produces huge amounts of data, 1 line of data every 5 mins, 288 lines of data per day. How to summarize, present, and interpret this data becomes challenging. This code implements FDA.
 
-### Input data
+## Input data
 The script reads the first three sheets of Data/CGM_Insulin.xlsx and combines them. Each sheet is expected to contain these columns in this order:
 
 Column	Description
@@ -14,14 +14,14 @@ LBDY	Study day relative to treatment initiation. If no treatment is used, a base
 CGM_mg_dL.r	CGM glucose reading in mg/dL.
 The script keeps observations in positive study weeks. It defines a week as 7 study days and a month as 30 study days, rather than a calendar month.
 
-#### Requirements
+## Requirements
 Install the R packages used by the script:
 
 r
 content_copy
 install.packages(c("lubridate", "refund", "readxl", "tidyverse", "imputeTS"))
 
-##### Analysis workflow
+## Analysis workflow
 
 1. Combine and prepare readings. Read three Excel sheets, parse timestamps as UTC, and calculate study-week and 30-day study-month indices.
 
@@ -33,7 +33,7 @@ install.packages(c("lubridate", "refund", "readxl", "tidyverse", "imputeTS"))
 
 5. Visualize results. Plot cumulative variance explained, the first five estimated eigenfunctions, and first-component score trajectories by subject.
 
-###### Checks before adapting the analysis
+## Checks before adapting the analysis
 Check curve-column order. After pivot_wider(), confirm that columns of Y are in the same time-of-day order as argvals. The generated column names are strings, so their order should not be assumed to match numeric time order.
 
 Check incomplete weeks. A weekly curve can be based on fewer than seven contributing days. Consider a minimum-coverage rule appropriate to your study.
